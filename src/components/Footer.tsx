@@ -21,10 +21,12 @@ export default function Footer() {
       </div>
 
       <div className="crowd-band">
-        <div className="crowd-wordmark" aria-hidden="true">
-          YUVRAJ
+        <div className="crowd-stage">
+          <div className="crowd-wordmark" aria-hidden="true">
+            YUVRAJ
+          </div>
+          <CrowdScene className="crowd-svg" />
         </div>
-        <CrowdScene className="crowd-svg" />
         <ChatPanel />
       </div>
 

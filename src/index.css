@@ -352,6 +352,7 @@ body {
   color: var(--fg);
   background: var(--bg);
 }
+.crowd-stage { position: relative; }
 .crowd-wordmark {
   position: absolute;
   left: 0;
