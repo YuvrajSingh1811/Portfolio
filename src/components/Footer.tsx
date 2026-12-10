@@ -1,11 +1,35 @@
 import { navLinks, socialLinks } from "../data/portfolioData";
-import DeskScene from "./DeskScene";
+import CrowdScene from "./CrowdScene";
+import ChatPanel from "./ChatPanel";
 
 export default function Footer() {
   return (
-    <footer className="pt-16 md:pt-20">
+    <footer className="pt-14 md:pt-20">
       <div className="shell">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] gap-10 pb-14">
+        <p className="footer-quote">
+          The most important part of this page is the mug.
+        </p>
+      </div>
+
+      <div className="shell">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-10 pb-6">
+          <h2 className="display" style={{ fontSize: "clamp(1.9rem, 5vw, 3.4rem)" }}>
+            See you around.
+          </h2>
+          <p className="label pb-1">The desk — 2026</p>
+        </div>
+      </div>
+
+      <div className="crowd-band">
+        <div className="crowd-wordmark" aria-hidden="true">
+          YUVRAJ
+        </div>
+        <CrowdScene className="crowd-svg" />
+        <ChatPanel />
+      </div>
+
+      <div className="shell">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] gap-10 py-12">
           <div>
             <a href="#top" className="mono text-[13px] tracking-[0.14em] uppercase">
               Yuvraj Singh
@@ -47,29 +71,11 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-      </div>
 
-      <div
-        className="w-full overflow-hidden"
-        style={{ color: "var(--fg)", borderTop: "1px solid var(--line)" }}
-      >
-        <div className="w-[210%] -ml-[55%] sm:w-[150%] sm:-ml-[25%] md:w-full md:ml-0 px-2">
-          <DeskScene />
-        </div>
-      </div>
-
-      <div className="shell">
-        <div className="hairline" />
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 py-8">
-          <h2 className="display" style={{ fontSize: "clamp(1.9rem, 5vw, 3.4rem)" }}>
-            See you around.
-          </h2>
-          <p className="label pb-1">The desk — 2026</p>
-        </div>
         <div className="hairline" />
         <div className="flex flex-col sm:flex-row items-center justify-between gap-2 py-6">
           <p className="label">&copy; {new Date().getFullYear()} Yuvraj Singh</p>
-          <p className="label">Designed &amp; built by Yuvraj Singh</p>
+          <p className="label">Drawn and built by Yuvraj Singh</p>
         </div>
       </div>
     </footer>

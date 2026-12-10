@@ -1,6 +1,6 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import HeroArt from "./HeroArt";
+import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
+import Portrait from "./Portrait";
 
 const meta = [
   { k: "Currently at", v: "Viithiisys Technologies" },
@@ -10,44 +10,42 @@ const meta = [
 
 export default function Hero() {
   return (
-    <section id="top" className="relative pt-24 md:pt-28">
+    <section id="top" className="relative pt-20 md:pt-24">
       <div className="shell">
         <div className="flex items-baseline justify-between label">
           <span>Portfolio / 2026</span>
-          <span>Full Stack Developer</span>
+          <span>Mohali, India</span>
         </div>
         <div className="hairline mt-3" />
 
-        <div className="pt-10 md:pt-14">
+        <div className="hero-role pt-8 md:pt-10">
           <Reveal>
-            <p className="label mb-4 md:mb-6">Hi, I&apos;m</p>
+            <p className="hero-role-line display" style={{ fontSize: "clamp(2.1rem, 8.6vw, 7.4rem)" }}>
+              <span className="hero-bracket">&lt;</span> Full Stack Developer{" "}
+              <span className="hero-bracket">/&gt;</span>
+            </p>
           </Reveal>
-
-          <h1 className="display" style={{ fontSize: "clamp(3.8rem, 19vw, 17rem)" }}>
-            <Reveal>
-              <span className="block">Yuvraj</span>
-            </Reveal>
-            <Reveal delay={90}>
-              <span className="block outline-text">Singh</span>
-            </Reveal>
-          </h1>
+          <div className="hero-role-foot">
+            <span className="label">@2026</span>
+            <div className="hero-role-figure">
+              <Portrait />
+            </div>
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-start pt-8 md:pt-10">
-          <div>
-            <div className="hairline mb-6" />
-            <p className="mono text-[13px] tracking-[0.16em] uppercase mb-5">
-              Full Stack Developer
+        <div className="hero-greeting">
+          <div className="hero-greeting-text">
+            <Reveal>
+              <h1 className="hero-hello" style={{ fontSize: "clamp(2.1rem, 5.4vw, 3.6rem)" }}>
+                Hi, I&apos;m Yuvraj.
+              </h1>
+            </Reveal>
+            <p className="text-[15px] md:text-base leading-relaxed max-w-lg mt-5" style={{ color: "var(--muted)" }}>
+              I build interfaces for healthcare consoles, property CRMs and lab
+              dashboards. Mostly React and Next.js on top, NestJS and MongoDB
+              underneath. I like quiet details and APIs that hold up under real use.
             </p>
-            <p
-              className="text-[15px] md:text-base leading-relaxed max-w-md mb-8"
-              style={{ color: "var(--muted)" }}
-            >
-              Building responsive, modern web applications with React.js, Next.js
-              and NestJS. I like clean interfaces, quiet details, and APIs that
-              hold up under real use.
-            </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3 mt-8">
               <a href="#projects" className="btn btn-solid">
                 See the work <ArrowUpRight size={13} />
               </a>
@@ -56,26 +54,17 @@ export default function Hero() {
               </a>
             </div>
           </div>
-
-          <div>
-            <div style={{ color: "var(--fg)", opacity: 0.9 }}>
-              <HeroArt />
-            </div>
-            <div className="hairline mt-6 mb-4" />
-            <dl className="space-y-2">
+          <div className="hero-greeting-side">
+            <Portrait className="portrait-lg" />
+            <dl className="mt-6">
               {meta.map((m) => (
-                <div key={m.k} className="flex items-baseline justify-between gap-4">
+                <div key={m.k} className="flex items-baseline justify-between gap-4 py-2 border-b" style={{ borderColor: "var(--line)" }}>
                   <dt className="label">{m.k}</dt>
-                  <dd className="mono text-[11.5px] text-right">{m.v}</dd>
+                  <dd className="mono text-[11px] text-right">{m.v}</dd>
                 </div>
               ))}
             </dl>
           </div>
-        </div>
-
-        <div className="flex items-center gap-2 pt-12 pb-10 md:pt-16" style={{ color: "var(--muted)" }}>
-          <ArrowDown size={13} />
-          <span className="label">Scroll</span>
         </div>
       </div>
     </section>

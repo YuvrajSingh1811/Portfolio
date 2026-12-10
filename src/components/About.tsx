@@ -1,5 +1,7 @@
 import { aboutFacts } from "../data/portfolioData";
 import Reveal from "./Reveal";
+import Portrait from "./Portrait";
+import DeskScene from "./DeskScene";
 
 export default function About() {
   return (
@@ -26,6 +28,12 @@ export default function About() {
           </div>
 
           <div className="max-w-xl">
+            <div className="about-top">
+              <Portrait className="portrait-sm" />
+              <div className="about-scene" aria-hidden="true">
+                <DeskScene />
+              </div>
+            </div>
             <Reveal delay={80}>
               <p className="text-[15px] md:text-base leading-relaxed mb-5">
                 I&apos;m a Computer Science graduate currently working as a Full
