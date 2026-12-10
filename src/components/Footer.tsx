@@ -1,81 +1,75 @@
-import { navLinks } from "../data/portfolioData";
-import { Github, Linkedin, Mail } from "lucide-react";
-
-const socials = [
-  { href: "https://github.com/YuvrajSingh1811", Icon: Github, label: "GitHub" },
-  { href: "https://www.linkedin.com/in/yuvraj-singh-62a6b1286/", Icon: Linkedin, label: "LinkedIn" },
-  { href: "mailto:yuvrajsingh18811@gmail.com", Icon: Mail, label: "Email" },
-];
+import { navLinks, socialLinks } from "../data/portfolioData";
+import DeskScene from "./DeskScene";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink-900 dark:bg-dark-950 text-cream-100">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <div className="grid sm:grid-cols-3 gap-10 mb-14">
-
-          {/* Brand */}
+    <footer className="pt-16 md:pt-20">
+      <div className="shell">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr] gap-10 pb-14">
           <div>
-            <a href="#" className="font-serif text-xl font-semibold text-cream-100 mb-3 block">
+            <a href="#top" className="mono text-[13px] tracking-[0.14em] uppercase">
               Yuvraj Singh
             </a>
-            <p className="text-sm text-cream-400 leading-relaxed max-w-xs">
+            <p className="text-[13.5px] leading-relaxed max-w-xs mt-4" style={{ color: "var(--muted)" }}>
               Full Stack Developer building modern, responsive web applications
               with clean UI and great user experiences.
             </p>
           </div>
 
-          {/* Navigation */}
           <div>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-cream-400 mb-5">
-              Navigate
-            </p>
-            <ul className="space-y-3">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-cream-300 hover:text-cream-100 transition-colors"
-                  >
-                    {link.label}
+            <p className="label mb-4">Navigate</p>
+            <ul className="space-y-2">
+              {navLinks.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="text-[13.5px] link-line">
+                    {l.label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Connect */}
           <div>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-cream-400 mb-5">
-              Connect
-            </p>
-            <ul className="space-y-3">
-              {socials.map(({ href, Icon, label }) => (
-                <li key={label}>
+            <p className="label mb-4">Elsewhere</p>
+            <ul className="space-y-2">
+              {socialLinks.map((s) => (
+                <li key={s.name}>
                   <a
-                    href={href}
-                    target={href.startsWith("mailto") ? undefined : "_blank"}
+                    href={s.url}
+                    target={s.url.startsWith("mailto") ? undefined : "_blank"}
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm text-cream-300 hover:text-cream-100 transition-colors"
+                    className="text-[13.5px] link-line"
                   >
-                    <Icon size={14} />
-                    {label}
+                    {s.name}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-cream-400">
-            &copy; {new Date().getFullYear()} Yuvraj Singh. All rights reserved.
-          </p>
-          <p className="text-xs text-cream-400">
-            Designed &amp; Built by{" "}
-            <span className="font-serif text-cream-200">Yuvraj Singh</span>
-          </p>
+      <div
+        className="w-full overflow-hidden"
+        style={{ color: "var(--fg)", borderTop: "1px solid var(--line)" }}
+      >
+        <div className="w-[210%] -ml-[55%] sm:w-[150%] sm:-ml-[25%] md:w-full md:ml-0 px-2">
+          <DeskScene />
+        </div>
+      </div>
+
+      <div className="shell">
+        <div className="hairline" />
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 py-8">
+          <h2 className="display" style={{ fontSize: "clamp(1.9rem, 5vw, 3.4rem)" }}>
+            See you around.
+          </h2>
+          <p className="label pb-1">The desk — 2026</p>
+        </div>
+        <div className="hairline" />
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 py-6">
+          <p className="label">&copy; {new Date().getFullYear()} Yuvraj Singh</p>
+          <p className="label">Designed &amp; built by Yuvraj Singh</p>
         </div>
       </div>
     </footer>

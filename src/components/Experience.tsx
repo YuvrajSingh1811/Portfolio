@@ -1,58 +1,46 @@
 import { experience } from "../data/portfolioData";
-import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import Reveal from "./Reveal";
 
 export default function Experience() {
-  const { ref, isVisible } = useScrollAnimation();
-
   return (
-    <section id="experience" className="py-24 bg-cream-50 dark:bg-dark-900">
-      <div
-        ref={ref}
-        className={`max-w-4xl mx-auto px-4 sm:px-6 transition-all duration-700 ${
-          isVisible ? "animate-fade-in-up" : "opacity-0"
-        }`}
-      >
-        {/* Header */}
-        <div className="mb-14">
-          <p className="text-xs font-medium tracking-[0.2em] uppercase text-ink-300 dark:text-dark-500 mb-4">
-            — Experience
-          </p>
-          <h2 className="font-serif text-4xl sm:text-5xl text-ink-900 dark:text-cream-100">
-            Where I've worked
-          </h2>
+    <section id="experience" className="py-20 md:py-28">
+      <div className="shell">
+        <div className="flex items-baseline justify-between label mb-3">
+          <span>05 — Experience</span>
+          <span>Mohali, IN</span>
         </div>
+        <div className="hairline" />
 
-        <div className="space-y-6">
+        <div className="pt-10 md:pt-14">
           {experience.map((exp, idx) => (
-            <div
-              key={idx}
-              className="bg-white dark:bg-dark-800 border border-cream-300 dark:border-dark-700 rounded-2xl p-8 hover:border-ink-900 dark:hover:border-cream-300 hover:shadow-sm transition-all duration-300"
-            >
-              {/* Role info */}
-              <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+            <Reveal key={idx}>
+              <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-16">
                 <div>
-                  <h3 className="font-serif text-2xl font-semibold text-ink-900 dark:text-cream-100 mb-1">
-                    {exp.role}
-                  </h3>
-                  <p className="text-ink-500 dark:text-dark-400 font-medium">
+                  <h2 className="display" style={{ fontSize: "clamp(2rem, 4.6vw, 3.2rem)", lineHeight: 0.95 }}>
                     {exp.company}
+                  </h2>
+                  <p className="mono text-[12px] tracking-[0.16em] uppercase mt-4">
+                    {exp.role}
                   </p>
+                  <p className="label mt-2">{exp.period}</p>
                 </div>
-                <span className="px-4 py-1.5 rounded-full text-xs font-medium bg-ink-900 dark:bg-cream-100 text-white dark:text-ink-900">
-                  {exp.period}
-                </span>
-              </div>
 
-              {/* Responsibilities */}
-              <ul className="space-y-3">
-                {exp.responsibilities.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 text-ink-500 dark:text-dark-400">
-                    <span className="mt-2 w-1.5 h-1.5 rounded-full bg-ink-300 dark:bg-dark-600 shrink-0" />
-                    <span className="leading-relaxed">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                <ul className="border-t" style={{ borderColor: "var(--line)" }}>
+                  {exp.responsibilities.map((r, i) => (
+                    <li
+                      key={i}
+                      className="flex items-baseline gap-4 py-4 border-b"
+                      style={{ borderColor: "var(--line)" }}
+                    >
+                      <span className="label shrink-0" style={{ width: 26 }}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-[14.5px] leading-relaxed">{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

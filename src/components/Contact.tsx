@@ -1,21 +1,18 @@
 import { useState } from "react";
-import { Mail, MapPin, Send, Github, Linkedin, CheckCircle, AlertCircle, Loader } from "lucide-react";
-import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import { ArrowUpRight } from "lucide-react";
+import Reveal from "./Reveal";
 
 export default function Contact() {
-  const { ref, isVisible } = useScrollAnimation();
-
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
-
     setStatus("loading");
     try {
       const res = await fetch("/api/contact", {
@@ -32,151 +29,120 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-cream-100 dark:bg-dark-950">
-      <div
-        ref={ref}
-        className={`max-w-6xl mx-auto px-4 sm:px-6 transition-all duration-700 ${
-          isVisible ? "animate-fade-in-up" : "opacity-0"
-        }`}
-      >
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+    <section id="contact" className="py-20 md:py-28">
+      <div className="shell">
+        <div className="flex items-baseline justify-between label mb-3">
+          <span>07 — Contact</span>
+          <span>Open to work</span>
+        </div>
+        <div className="hairline" />
 
-          {/* Left */}
+        <Reveal>
+          <h2
+            className="display pt-10 md:pt-14"
+            style={{ fontSize: "clamp(3rem, 11vw, 9rem)" }}
+          >
+            Let&apos;s talk.
+          </h2>
+        </Reveal>
+
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 pt-10 md:pt-14">
           <div>
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-ink-300 dark:text-dark-500 mb-4">
-              — Contact
+            <a
+              href="mailto:yuvrajsingh18811@gmail.com"
+              className="mono text-[13px] sm:text-[15px] tracking-[0.08em] link-line inline-block mb-10"
+            >
+              yuvrajsingh18811@gmail.com
+            </a>
+
+            <p className="text-[15px] leading-relaxed max-w-md mb-10" style={{ color: "var(--muted)" }}>
+              Feel free to reach out if you want to collaborate, have a question,
+              or just want to connect. I&apos;m always open to new opportunities.
             </p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-ink-900 dark:text-cream-100 leading-[1.15] mb-6">
-              Let's work<br />
-              together
-            </h2>
-            <p className="text-ink-500 dark:text-dark-400 leading-relaxed mb-10 max-w-md">
-              Feel free to reach out if you want to collaborate, have a
-              question, or just want to connect. I'm always open to new
-              opportunities.
-            </p>
 
-            {/* Contact details */}
-            <div className="space-y-5 mb-10">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full border border-cream-300 dark:border-dark-700 flex items-center justify-center text-ink-400 dark:text-dark-500">
-                  <Mail size={16} />
-                </div>
-                <div>
-                  <p className="text-xs text-ink-300 dark:text-dark-600 mb-0.5">Email</p>
-                  <a
-                    href="mailto:yuvrajsingh18811@gmail.com"
-                    className="text-sm font-medium text-ink-700 dark:text-cream-200 hover:text-ink-900 dark:hover:text-cream-100 transition-colors"
-                  >
-                    yuvrajsingh18811@gmail.com
-                  </a>
-                </div>
+            <div className="border-t" style={{ borderColor: "var(--line)" }}>
+              <div className="flex items-baseline justify-between py-3 border-b" style={{ borderColor: "var(--line)" }}>
+                <span className="label">Location</span>
+                <span className="mono text-[11.5px]">Chandigarh, Punjab, India</span>
               </div>
-
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-full border border-cream-300 dark:border-dark-700 flex items-center justify-center text-ink-400 dark:text-dark-500">
-                  <MapPin size={16} />
-                </div>
-                <div>
-                  <p className="text-xs text-ink-300 dark:text-dark-600 mb-0.5">Location</p>
-                  <p className="text-sm font-medium text-ink-700 dark:text-cream-200">
-                    Chandigarh, Punjab, India
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social */}
-            <div className="flex items-center gap-3">
               {[
-                { href: "https://github.com/YuvrajSingh1811", Icon: Github },
-                { href: "https://www.linkedin.com/in/yuvraj-singh-62a6b1286/", Icon: Linkedin },
-              ].map(({ href, Icon }) => (
+                { l: "GitHub", h: "https://github.com/YuvrajSingh1811" },
+                { l: "LinkedIn", h: "https://www.linkedin.com/in/yuvraj-singh-62a6b1286/" },
+              ].map((s) => (
                 <a
-                  key={href}
-                  href={href}
+                  key={s.l}
+                  href={s.h}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 rounded-full border border-cream-300 dark:border-dark-700 flex items-center justify-center text-ink-400 dark:text-dark-500 hover:border-ink-900 dark:hover:border-cream-300 hover:text-ink-900 dark:hover:text-cream-100 transition-all"
+                  className="flex items-baseline justify-between py-3 border-b group"
+                  style={{ borderColor: "var(--line)" }}
                 >
-                  <Icon size={16} />
+                  <span className="label">{s.l}</span>
+                  <span className="mono text-[11.5px] inline-flex items-center gap-1.5 group-hover:opacity-60 transition-opacity">
+                    Open <ArrowUpRight size={12} />
+                  </span>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Right — Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="bg-white dark:bg-dark-800 border border-cream-300 dark:border-dark-700 rounded-2xl p-8 space-y-5"
-          >
-            {[
-              { label: "Name", name: "name", type: "text", placeholder: "Your name" },
-              { label: "Email", name: "email", type: "email", placeholder: "your@email.com" },
-            ].map(({ label, name, type, placeholder }) => (
-              <div key={name}>
-                <label className="block text-xs font-medium text-ink-400 dark:text-dark-500 mb-2 tracking-wide uppercase">
-                  {label}
-                </label>
-                <input
-                  type={type}
-                  name={name}
-                  value={form[name as keyof typeof form]}
-                  onChange={handleChange}
-                  placeholder={placeholder}
-                  required
-                  className="w-full px-4 py-3 rounded-xl bg-cream-50 dark:bg-dark-900 border border-cream-300 dark:border-dark-700 text-ink-900 dark:text-cream-100 placeholder-ink-300 dark:placeholder-dark-600 focus:outline-none focus:border-ink-900 dark:focus:border-cream-300 transition-colors text-sm"
-                />
-              </div>
-            ))}
-
+          <form onSubmit={handleSubmit} className="space-y-8">
             <div>
-              <label className="block text-xs font-medium text-ink-400 dark:text-dark-500 mb-2 tracking-wide uppercase">
-                Message
-              </label>
+              <label className="label block mb-2" htmlFor="name">Name</label>
+              <input
+                id="name"
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="Your name"
+                required
+                className="field"
+              />
+            </div>
+            <div>
+              <label className="label block mb-2" htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="your@email.com"
+                required
+                className="field"
+              />
+            </div>
+            <div>
+              <label className="label block mb-2" htmlFor="message">Message</label>
               <textarea
+                id="message"
                 name="message"
-                rows={5}
+                rows={4}
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Tell me about your project..."
                 required
-                className="w-full px-4 py-3 rounded-xl bg-cream-50 dark:bg-dark-900 border border-cream-300 dark:border-dark-700 text-ink-900 dark:text-cream-100 placeholder-ink-300 dark:placeholder-dark-600 focus:outline-none focus:border-ink-900 dark:focus:border-cream-300 transition-colors resize-none text-sm"
+                className="field resize-none"
               />
             </div>
 
             {status === "success" && (
-              <div className="flex items-center gap-2 text-green-600 dark:text-green-400 text-sm">
-                <CheckCircle size={16} />
-                Message sent! I'll get back to you soon.
-              </div>
+              <p className="mono text-[11px] tracking-[0.14em] uppercase">Message sent. I&apos;ll reply soon.</p>
             )}
             {status === "error" && (
-              <div className="flex items-center gap-2 text-red-500 text-sm">
-                <AlertCircle size={16} />
-                Something went wrong. Please try again.
-              </div>
+              <p className="mono text-[11px] tracking-[0.14em] uppercase">Something went wrong. Try again.</p>
             )}
 
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ink-900 dark:bg-cream-100 text-white dark:text-ink-900 text-sm font-medium hover:opacity-80 transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="btn btn-solid w-full justify-center disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              {status === "loading" ? (
-                <>
-                  <Loader size={14} className="animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  Send Message
-                  <Send size={14} />
-                </>
-              )}
+              {status === "loading" ? "Sending..." : "Send message"}
+              <ArrowUpRight size={13} />
             </button>
           </form>
-
         </div>
       </div>
     </section>
