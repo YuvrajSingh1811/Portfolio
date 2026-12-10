@@ -1,46 +1,50 @@
-import {
-  SiJavascript, SiHtml5, SiTypescript,
-  SiReact, SiTailwindcss, SiNextdotjs,
-  SiGit, SiGithub, SiPostman,
-  SiVite, SiNodedotjs, SiNestjs, SiMongodb,
-} from "react-icons/si";
-import { FaCss3Alt } from "react-icons/fa";
-import { VscVscode } from "react-icons/vsc";
-
 export const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Work", href: "#projects" },
+  { label: "Stack", href: "#skills" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certifications", href: "#certifications" },
+  { label: "Certs", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const skills = {
   Languages: [
-    { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
-    { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
-    { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
-    { name: "CSS3", icon: FaCss3Alt, color: "#1572B6" },
+    { name: "JavaScript" },
+    { name: "TypeScript" },
+    { name: "HTML5" },
+    { name: "CSS3" },
   ],
   Frontend: [
-    { name: "React.js", icon: SiReact, color: "#61DAFB" },
-    { name: "Tailwind CSS", icon: SiTailwindcss, color: "#06B6D4" },
-    { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
-    { name: "Vite", icon: SiVite, color: "#646CFF" },
+    { name: "React.js" },
+    { name: "Tailwind CSS" },
+    { name: "Next.js" },
+    { name: "Vite" },
   ],
   Backend: [
-    { name: "Node.js", icon: SiNodedotjs, color: "#339933" },
-    { name: "NestJS", icon: SiNestjs, color: "#E0234E" },
-    { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+    { name: "Node.js" },
+    { name: "NestJS" },
+    { name: "MongoDB" },
   ],
   Tools: [
-    { name: "Git", icon: SiGit, color: "#F05032" },
-    { name: "GitHub", icon: SiGithub, color: "#181717" },
-    { name: "Postman", icon: SiPostman, color: "#FF6C37" },
-    { name: "VS Code", icon: VscVscode, color: "#007ACC" },
+    { name: "Git" },
+    { name: "GitHub" },
+    { name: "Postman" },
+    { name: "VS Code" },
   ],
 };
+
+export const stackTicker = [
+  "React.js",
+  "Next.js",
+  "TypeScript",
+  "Node.js",
+  "NestJS",
+  "MongoDB",
+  "Tailwind CSS",
+  "Vite",
+  "REST APIs",
+  "Git",
+];
 
 export const experience = [
   {
@@ -94,7 +98,7 @@ export const certifications = [
     date: "2023",
     link: "/AWS_Certification.pdf",
   },
-   {
+  {
     title: "Frontend Development",
     issuer: "Completion Certificate",
     date: "2024",
@@ -106,12 +110,18 @@ export const certifications = [
     date: "2025",
     link: "/Gemini.certification.pdf",
   },
- 
+];
+
+export const aboutFacts = [
+  { label: "Education", value: "B.Tech Computer Science" },
+  { label: "College", value: "Chandigarh Group of Colleges, Mohali" },
+  { label: "Current role", value: "Full Stack Developer, Viithiisys Technologies" },
+  { label: "Focus", value: "React.js, Next.js, Node.js, NestJS" },
+  { label: "Location", value: "Mohali, India" },
 ];
 
 export const socialLinks = [
-  { name: "GitHub", url: "https://github.com/YuvrajSingh1811", icon: "github" },
-  { name: "LinkedIn", url: "https://www.linkedin.com/in/yuvraj-singh-62a6b1286/", icon: "linkedin" },
-  { name: "Twitter", url: "https://twitter.com/yourusername", icon: "twitter" },
-  { name: "Email", url: "mailto:yuvrajsingh18811@gmail.com", icon: "mail" },
+  { name: "GitHub", url: "https://github.com/YuvrajSingh1811" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/yuvraj-singh-62a6b1286/" },
+  { name: "Email", url: "mailto:yuvrajsingh18811@gmail.com" },
 ];

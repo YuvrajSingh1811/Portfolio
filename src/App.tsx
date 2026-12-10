@@ -1,24 +1,30 @@
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Ticker from "./components/Ticker";
+import Statement from "./components/Statement";
 import About from "./components/About";
+import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
-import Projects from "./components/Projects";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-cream-100 dark:bg-dark-950 text-ink-900 dark:text-cream-100 transition-colors">
+    <div className="min-h-screen" style={{ backgroundColor: "var(--bg)", color: "var(--fg)" }}>
       <Navbar />
-      <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Projects />
-      <Certifications />
-      <Contact />
+      <main>
+        <Hero />
+        <Ticker />
+        <Statement />
+        <About />
+        <Projects />
+        <Skills />
+        <Experience />
+        <Certifications />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

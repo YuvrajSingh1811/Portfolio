@@ -1,104 +1,118 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, Sun, Moon, Download } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { navLinks } from "../data/portfolioData";
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-cream-100/90 dark:bg-dark-950/90 backdrop-blur-md border-b border-cream-300 dark:border-dark-800 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-
-          {/* Logo */}
-          <a
-            href="#"
-            className="font-serif text-lg font-semibold text-ink-900 dark:text-cream-100"
-          >
-            Yuvraj Singh
+    <>
+      <header
+        className="fixed top-0 left-0 right-0 z-50"
+        style={{
+          backgroundColor: scrolled ? "var(--bg)" : "transparent",
+          borderBottom: `1px solid ${scrolled ? "var(--line)" : "transparent"}`,
+          transition: "background-color .3s ease, border-color .3s ease",
+        }}
+      >
+        <div className="shell flex items-center justify-between h-[68px]">
+          <a href="#top" className="flex items-baseline gap-3 group">
+            <span className="mono text-[13px] font-medium tracking-[0.14em] uppercase">
+              Yuvraj Singh
+            </span>
+            <span className="label hidden sm:inline">Full Stack Developer</span>
           </a>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
+          <nav className="hidden md:flex items-center gap-7">
+            {navLinks.map((l) => (
               <a
-                key={link.href}
-                href={link.href}
-                className="text-sm text-ink-500 dark:text-dark-400 hover:text-ink-900 dark:hover:text-cream-100 transition-colors"
+                key={l.href}
+                href={l.href}
+                className="label link-line hover:opacity-100"
+                style={{ color: "var(--fg)" }}
               >
-                {link.label}
+                {l.label}
               </a>
             ))}
-          </div>
+          </nav>
 
-          {/* Desktop Right */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href="/Yuvraj_Resume.pdf"
-              download
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-medium bg-ink-900 dark:bg-cream-100 text-white dark:text-ink-900 hover:opacity-80 transition-opacity"
-            >
-              <Download size={13} />
-              Resume
+          <div className="hidden md:flex items-center gap-2">
+            <a href="/Yuvraj_Resume.pdf" download className="btn">
+              <Download size={12} /> Resume
             </a>
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full text-ink-500 dark:text-dark-400 hover:text-ink-900 dark:hover:text-cream-100 transition-colors cursor-pointer"
               aria-label="Toggle theme"
+              className="w-[42px] h-[42px] flex items-center justify-center border cursor-pointer"
+              style={{ borderColor: "var(--line)", color: "var(--fg)" }}
             >
-              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+              {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
             </button>
           </div>
 
-          {/* Mobile */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex md:hidden items-center gap-1">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full text-ink-500 dark:text-dark-400 cursor-pointer"
               aria-label="Toggle theme"
+              className="w-10 h-10 flex items-center justify-center cursor-pointer"
+              style={{ color: "var(--fg)" }}
             >
-              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 rounded-full text-ink-500 dark:text-dark-400 cursor-pointer"
+              onClick={() => setOpen((v) => !v)}
               aria-label="Toggle menu"
+              className="w-10 h-10 flex items-center justify-center cursor-pointer"
+              style={{ color: "var(--fg)" }}
             >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="md:hidden border-t border-cream-300 dark:border-dark-800 bg-cream-100 dark:bg-dark-950 animate-fade-in">
-          <div className="px-6 py-4 space-y-1">
-            {navLinks.map((link) => (
+      {open && (
+        <div
+          className="fixed inset-0 z-40 md:hidden flex flex-col justify-center px-6"
+          style={{ backgroundColor: "var(--bg)" }}
+        >
+          <div className="flex flex-col gap-1">
+            {navLinks.map((l, i) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="block py-2 text-sm text-ink-500 dark:text-dark-400 hover:text-ink-900 dark:hover:text-cream-100 transition-colors"
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="display flex items-baseline gap-4 py-2"
+                style={{ fontSize: "clamp(2.4rem, 12vw, 3.6rem)" }}
               >
-                {link.label}
+                <span className="label" style={{ letterSpacing: "0.1em" }}>
+                  0{i + 1}
+                </span>
+                {l.label}
               </a>
             ))}
-            <div className="pt-3">
-              <a
-                href="/Yuvraj_Resume.pdf"
-                download
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-sm font-medium bg-ink-900 dark:bg-cream-100 text-white dark:text-ink-900"
-              >
-                <Download size={13} />
-                Resume
-              </a>
-            </div>
           </div>
+          <div className="hairline my-6" />
+          <a
+            href="/Yuvraj_Resume.pdf"
+            download
+            onClick={() => setOpen(false)}
+            className="btn btn-solid self-start"
+          >
+            <Download size={12} /> Resume
+          </a>
         </div>
       )}
-    </nav>
+    </>
   );
 }
