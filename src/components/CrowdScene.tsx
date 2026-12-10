@@ -125,7 +125,7 @@ export default function CrowdScene({ className = "" }: { className?: string }) {
     <svg
       className={className}
       viewBox="0 0 1600 440"
-      preserveAspectRatio="xMidYMax meet"
+      preserveAspectRatio="xMidYMax slice"
       fill="none"
       stroke="currentColor"
       strokeWidth={2.1}

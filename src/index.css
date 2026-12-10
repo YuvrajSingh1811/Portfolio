@@ -366,9 +366,9 @@ body {
   pointer-events: none;
   user-select: none;
 }
-.crowd-svg { display: block; width: 100%; height: auto; }
+.crowd-svg { display: block; width: 100%; height: clamp(170px, 24vw, 310px); }
 @media (max-width: 767px) {
-  .crowd-svg { width: 190%; margin-left: -45%; }
+  .crowd-svg { height: 190px; }
 }
 
 /* chat panel */
