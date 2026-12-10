@@ -221,7 +221,8 @@ body {
 
 /* hero: role-first, portrait, greeting block */
 .hero-role { padding-bottom: 8px; }
-.hero-role-line { line-height: 0.9; letter-spacing: -0.01em; }
+.hero-role-line { line-height: 0.9; letter-spacing: -0.01em; white-space: nowrap; }
+.hero-bracket { opacity: 0.55; }
 .hero-bracket { color: var(--muted); }
 .hero-role-foot {
   display: flex;
@@ -251,7 +252,7 @@ body {
 .portrait { color: var(--fg); }
 .portrait svg { display: block; width: 100%; height: auto; }
 .portrait-sm { width: 96px; }
-.portrait-lg { width: 100%; max-width: 240px; }
+.portrait-lg { width: 100%; max-width: 208px; }
 
 /* about: portrait + small desk drawing */
 .about-top { display: flex; align-items: flex-start; gap: 22px; margin-bottom: 26px; }

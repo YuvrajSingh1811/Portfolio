@@ -20,9 +20,8 @@ export default function Hero() {
 
         <div className="hero-role pt-8 md:pt-10">
           <Reveal>
-            <p className="hero-role-line display" style={{ fontSize: "clamp(2.1rem, 8.6vw, 7.4rem)" }}>
-              <span className="hero-bracket">&lt;</span> Full Stack Developer{" "}
-              <span className="hero-bracket">/&gt;</span>
+            <p className="hero-role-line display" style={{ fontSize: "clamp(1.55rem, 6.1vw, 5.2rem)" }}>
+              <span className="hero-bracket">&lt;</span>{" "}Full Stack Developer{" "}<span className="hero-bracket">/&gt;</span>
             </p>
           </Reveal>
           <div className="hero-role-foot">
