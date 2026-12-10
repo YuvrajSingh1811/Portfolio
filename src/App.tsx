@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import Ticker from "./components/Ticker";
 import Statement from "./components/Statement";
 import About from "./components/About";
+import Desk from "./components/Desk";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Experience from "./components/Experience";
@@ -19,6 +20,7 @@ export default function App() {
         <Ticker />
         <Statement />
         <About />
+        <Desk />
         <Projects />
         <Skills />
         <Experience />

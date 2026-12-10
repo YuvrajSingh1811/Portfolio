@@ -1,33 +1,27 @@
 import { navLinks, socialLinks } from "../data/portfolioData";
-import CrowdScene from "./CrowdScene";
-import ChatPanel from "./ChatPanel";
 
 export default function Footer() {
   return (
     <footer className="pt-14 md:pt-20">
       <div className="shell">
         <p className="footer-quote">
-          The most important part of this page is the mug.
+          One last thing: the coffee is still warm.
         </p>
       </div>
 
       <div className="shell">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-10 pb-6">
-          <h2 className="display" style={{ fontSize: "clamp(1.9rem, 5vw, 3.4rem)" }}>
+          <h2 className="display" style={{ fontSize: "clamp(2.2rem, 6.4vw, 5rem)" }}>
             See you around.
           </h2>
-          <p className="label pb-1">The desk — 2026</p>
+          <p className="label pb-2">The desk — 2026</p>
         </div>
-      </div>
-
-      <div className="crowd-band">
-        <div className="crowd-stage">
-          <div className="crowd-wordmark" aria-hidden="true">
-            YUVRAJ
-          </div>
-          <CrowdScene className="crowd-svg" />
-        </div>
-        <ChatPanel />
+        <a
+          href="mailto:yuvrajsingh18811@gmail.com"
+          className="mono text-[12px] tracking-[0.12em] uppercase link-line"
+        >
+          yuvrajsingh18811@gmail.com
+        </a>
       </div>
 
       <div className="shell">
